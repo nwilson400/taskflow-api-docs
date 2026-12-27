@@ -1,0 +1,41 @@
+---
+sidebar_position: 2
+title: REST API Reference
+description: Complete endpoint specifications, request schemas, and error handling for the Veloce AI Gateway API.
+---
+
+# REST API Reference
+
+**Base URL:** `https://veloce.dev`
+
+All API requests must be made over HTTPS and authenticated using a Bearer token in the `Authorization` header.
+
+## Create Completion
+
+`POST /v1/completions`
+
+Generates a model completion for a given text prompt and configuration payload.
+
+### Request Headers
+
+| Header | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `Authorization` | `string` | **Yes** | Bearer token formatted as `Bearer YOUR_API_KEY`. |
+| `Content-Type` | `string` | **Yes** | Must be set to `application/json`. |
+
+### Body Parameters
+
+| Parameter | Type | Default | Required | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `model` | `string` | — | **Yes** | Target model ID (`veloce-fast-3` or `veloce-reason-1`). |
+| `prompt` | `string` | — | **Yes** | Input text prompt (maximum 32,000 tokens). |
+| `max_tokens` | `integer` | `256` | No | Maximum number of tokens to generate in the response. |
+| `temperature` | `float` | `0.7` | No | Sampling temperature between `0.0` and `1.5`. |
+
+## Error Handling & Status Codes
+
+| Status Code | Error Type | Resolution |
+| :--- | :--- | :--- |
+| `400 Bad Request` | `invalid_payload` | Verify required JSON fields and confirm `temperature` is between `0.0` and `1.5`. |
+| `401 Unauthorized` | `authentication_error` | Check that your `VELOCE_API_KEY` is active and prefixed with `Bearer `. |
+| `429 Too Many Requests` | `rate_limit_exceeded` | Implement exponential backoff and inspect the `Retry-After` response header. |
