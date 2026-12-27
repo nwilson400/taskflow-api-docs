@@ -1,0 +1,29 @@
+---
+sidebar_position: 3
+title: "Case Study: Notion to Docs-as-Code"
+description: How Procedure Creations migrated 140+ scattered engineering pages into a version-controlled Docusaurus portal.
+---
+
+# Case Study: Migrating from Scattered Wikis to Docs-as-Code
+
+## The Challenge
+A 65-person B2B SaaS engineering team maintained product documentation across **three disconnected tools**: internal Notion workspaces, Google Docs specs, and outdated Confluence pages.
+* **Documentation Drift:** Engineers shipped weekly features without updating docs because editing required leaving Git.
+* **High Support Load:** Unclear API authentication docs generated over 45 repetitive onboarding tickets per month.
+
+## Our Architecture & Execution (3-Week Sprint)
+
+### 1. Information Architecture Audit
+We audited 140+ legacy pages, retired 40% of obsolete content, and reorganized the remaining documentation around **developer tasks**:
+* **Getting Started:** 5-minute quickstart and authentication setup
+* **Core Guides:** Webhooks, rate limits, and SDK integration patterns
+* **API Reference:** Standardized REST endpoint documentation
+
+### 2. Git-Backed Docs-as-Code Pipeline
+We built a modern static site workflow powered by **Docusaurus**, **Markdown**, and **GitHub Actions**:
+* **Pull Request Reviews:** Documentation updates live alongside application code, allowing engineers and technical writers to review docs in the same PR workflow.
+* **Automated Preview Builds:** Every pull request triggers an automated preview link and broken-link check before merging to `main`.
+
+## Measurable Outcomes
+* **62% reduction** in Tier-1 API onboarding support tickets within 60 days of launch
+* **3x faster** documentation updates during bi-weekly product releases
