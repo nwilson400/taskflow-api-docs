@@ -1,0 +1,86 @@
+---
+sidebar_position: 1
+title: 5-Minute Developer Quickstart
+description: Authenticate and send your first request with the Veloce AI Gateway API in under five minutes.
+---
+
+# 5-Minute Developer Quickstart
+
+Welcome to the **Veloce AI Gateway** developer portal. This guide walks you through authenticating your API key and sending your first structured inference request in under five minutes.
+
+:::tip Portfolio Sample Note
+This quickstart demonstrates how **Procedure Creations** structures developer onboarding: clear prerequisites, multi-language code examples, and immediate verification steps that cut Tier-1 support tickets.
+:::
+
+## Prerequisites
+
+Before making your first request, ensure you have:
+* A **Veloce Developer Account** and an active API key (`vel_live_...` or `vel_test_...`)
+* `curl`, **Python 3.9+**, or **Node.js 18+** installed locally
+
+## Step 1: Set Your Environment Variable
+
+Store your API key as an environment variable rather than hardcoding it in source control:
+
+```bash
+export VELOCE_API_KEY="vel_test_98a76f54d3210e"
+```
+
+## Step 2: Send Your First Request
+
+Send a `POST` request to the `/v1/completions` endpoint:
+
+### cURL
+
+```bash
+curl -X POST https://veloce.dev \
+  -H "Authorization: Bearer $VELOCE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "veloce-fast-3",
+    "prompt": "Summarize our Q4 uptime SLA in two sentences.",
+    "max_tokens": 120
+  }'
+```
+
+### Python
+
+```python
+import os
+import requests
+
+response = requests.post(
+    "https://veloce.dev",
+    headers={
+        "Authorization": f"Bearer {os.environ['VELOCE_API_KEY']}",
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "veloce-fast-3",
+        "prompt": "Summarize our Q4 uptime SLA in two sentences.",
+        "max_tokens": 120,
+    },
+    timeout=15,
+)
+
+response.raise_for_status()
+print(response.json()["choices"][0]["text"])
+```
+
+## Step 3: Verify the Response
+
+A successful request returns HTTP `200 OK`:
+
+```json
+{
+  "id": "cmpl_01J9X8K2M4N7P",
+  "object": "text_completion",
+  "model": "veloce-fast-3",
+  "choices": [
+    {
+      "text": "Veloce guarantees 99.95% monthly API availability across all production regions.",
+      "finish_reason": "stop"
+    }
+  ]
+}
+```
